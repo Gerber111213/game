@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gielinor Lite - Classic RPG</title>
+  <title>Gielinor Classic - Open World RPG</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,44 +11,60 @@
     <!-- Left Column: Viewport & Chatbox -->
     <div id="left-column">
       <div id="viewport-wrapper">
-        <canvas id="gameCanvas" width="640" height="440"></canvas>
+        <canvas id="gameCanvas" width="800" height="520"></canvas>
+        
+        <!-- Top-Left Action Hover Text -->
         <div id="hover-tooltip">Walk here</div>
-        <div id="floating-texts"></div>
+
+        <!-- Top-Right Minimap & Zoom Overlay -->
+        <div id="minimap-box">
+          <canvas id="minimapCanvas" width="144" height="144"></canvas>
+          <div id="minimap-controls">
+            <span id="zone-label">Lumbridge</span>
+            <div class="zoom-btns">
+              <button onclick="changeZoom(-0.25)" title="Zoom Out">-</button>
+              <button onclick="changeZoom(0.25)" title="Zoom In">+</button>
+            </div>
+          </div>
+        </div>
       </div>
 
+      <!-- Classic Parchment Chatbox -->
       <div id="chat-box">
         <div id="chat-log"></div>
         <div id="chat-footer">
           <span class="player-name">Adventurer:</span> <span class="blink">_</span>
+          <span class="controls-hint">[Scroll Wheel or +/- to Zoom | Click Map or World to Move]</span>
         </div>
       </div>
     </div>
 
-    <!-- Right Column: Classic RS Stone UI -->
+    <!-- Right Column: Classic Stone UI -->
     <div id="right-panel">
       <div id="top-orbs">
         <div class="orb hp-orb">HP: <span id="hp-display">10/10</span></div>
-        <div class="orb combat-orb">Cmb Lvl: <span id="cmb-display">3</span></div>
+        <div class="orb combat-orb">Cmb: <span id="cmb-display">3</span></div>
+        <div class="orb gold-orb">GP: <span id="gp-display">25</span></div>
       </div>
 
       <!-- Navigation Tabs -->
       <div id="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('skills')">Stats</button>
-        <button class="tab-btn" onclick="switchTab('inventory')">Bag</button>
-        <button class="tab-btn" onclick="switchTab('equipment')">Gear</button>
-        <button class="tab-btn" onclick="switchTab('crafting')">Smith</button>
+        <button class="tab-btn active" onclick="switchTab('skills', this)">Stats</button>
+        <button class="tab-btn" onclick="switchTab('inventory', this)">Bag</button>
+        <button class="tab-btn" onclick="switchTab('equipment', this)">Gear</button>
+        <button class="tab-btn" onclick="switchTab('crafting', this)">Craft</button>
       </div>
 
       <!-- Tab 1: Skills -->
       <div id="tab-skills" class="tab-content active">
         <div class="skills-grid" id="skills-grid"></div>
-        <div id="skill-detail">Hover a skill to see XP</div>
+        <div id="skill-detail">Hover a skill to inspect XP</div>
       </div>
 
       <!-- Tab 2: Inventory -->
       <div id="tab-inventory" class="tab-content">
         <div class="inventory-grid" id="inventory-grid"></div>
-        <div class="panel-hint">Click item to Eat / Equip</div>
+        <div class="panel-hint">Click food to eat, gear to equip</div>
       </div>
 
       <!-- Tab 3: Equipment -->
@@ -62,25 +78,39 @@
             <span>Shield:</span>
             <strong id="eq-shield">None</strong>
           </div>
+          <div class="equip-slot">
+            <span>Armor:</span>
+            <strong id="eq-armor">None</strong>
+          </div>
           <div class="equip-stats">
             <div>Attack Bonus: <span id="stat-atk">+0</span></div>
+            <div>Strength Bonus: <span id="stat-str">+0</span></div>
             <div>Defense Bonus: <span id="stat-def">+0</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Tab 4: Crafting / Anvil -->
+      <!-- Tab 4: Crafting & Cooking -->
       <div id="tab-crafting" class="tab-content">
         <div class="craft-list">
-          <p class="panel-hint">Stand near the Anvil (grey block) to smith:</p>
+          <p class="panel-hint">Stand near an Anvil or Furnace/Fire:</p>
           <button class="craft-btn" onclick="craftItem('bronze_sword')">
-            Bronze Sword<br><small>Req: 1 Copper, 1 Tin (Lvl 1 Smith)</small>
+            Bronze Sword (Lvl 1)<br><small>1 Copper + 1 Tin Ore</small>
           </button>
           <button class="craft-btn" onclick="craftItem('bronze_shield')">
-            Bronze Shield<br><small>Req: 2 Copper, 2 Tin (Lvl 3 Smith)</small>
+            Bronze Sq Shield (Lvl 2)<br><small>2 Copper + 2 Tin Ore</small>
+          </button>
+          <button class="craft-btn" onclick="craftItem('iron_scimitar')">
+            Iron Scimitar (Lvl 5)<br><small>2 Iron Ore</small>
+          </button>
+          <button class="craft-btn" onclick="craftItem('iron_plate')">
+            Iron Platebody (Lvl 8)<br><small>4 Iron Ore</small>
           </button>
           <button class="craft-btn" onclick="craftItem('cooked_shrimp')">
-            Cook Shrimp (Campfire)<br><small>Req: 1 Raw Shrimp (Lvl 1 Cook)</small>
+            Cook Shrimp (Campfire)<br><small>1 Raw Shrimp (+4 HP)</small>
+          </button>
+          <button class="craft-btn" onclick="craftItem('cooked_trout')">
+            Cook Trout (Campfire)<br><small>1 Raw Trout (+7 HP)</small>
           </button>
         </div>
       </div>
