@@ -5,7 +5,7 @@
 }
 
 body {
-  background-color: #111;
+  background-color: #0d0d0d;
   color: #ff981f;
   display: flex;
   justify-content: center;
@@ -17,8 +17,8 @@ body {
 #game-container {
   display: flex;
   background-color: #3e3529;
-  border: 4px solid #262018;
-  box-shadow: 0 0 25px rgba(0, 0, 0, 0.9);
+  border: 4px solid #221c15;
+  box-shadow: 0 0 35px rgba(0, 0, 0, 0.95);
 }
 
 #left-column {
@@ -28,54 +28,105 @@ body {
 
 #viewport-wrapper {
   position: relative;
-  width: 640px;
-  height: 440px;
-  border-bottom: 4px solid #262018;
+  width: 800px;
+  height: 520px;
+  border-bottom: 4px solid #221c15;
+  overflow: hidden;
   cursor: crosshair;
 }
 
-canvas {
+#gameCanvas {
   display: block;
-  background-color: #3b6e22;
+  background-color: #2f5c1e;
+  image-rendering: pixelated;
 }
 
 #hover-tooltip {
   position: absolute;
-  top: 8px;
-  left: 8px;
-  background: rgba(0, 0, 0, 0.7);
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 12, 8, 0.82);
   color: #ffffff;
-  padding: 4px 8px;
+  padding: 5px 10px;
   font-size: 13px;
   font-weight: bold;
-  border: 1px solid #555;
+  border: 1px solid #6b5b45;
   pointer-events: none;
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Minimap & Zoom */
+#minimap-box {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #2b241b;
+  border: 3px solid #1a150f;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.8);
+}
+
+#minimapCanvas {
+  display: block;
+  border: 1px solid #594b38;
+  cursor: pointer;
+}
+
+#minimap-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffff00;
+}
+
+.zoom-btns {
+  display: flex;
+  gap: 3px;
+}
+
+.zoom-btns button {
+  background: #4f4334;
+  color: #ff981f;
+  border: 1px solid #1a150f;
+  width: 22px;
+  height: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+}
+
+.zoom-btns button:hover {
+  background: #6e5d48;
+  color: #ffff00;
 }
 
 /* Chatbox */
 #chat-box {
-  width: 640px;
-  height: 140px;
+  width: 800px;
+  height: 150px;
   background-color: #cbb894;
   color: #000000;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 6px 10px;
+  padding: 8px 12px;
   font-size: 13px;
 }
 
 #chat-log {
   overflow-y: auto;
-  height: 105px;
+  height: 112px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .log-msg {
   margin: 0;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 .log-levelup {
@@ -87,14 +138,22 @@ canvas {
   color: #8b0000;
 }
 
-#chat-footer {
-  border-top: 1px solid #9c8a68;
-  padding-top: 3px;
+.log-loot {
+  color: #4b0082;
   font-weight: bold;
 }
 
-.player-name {
-  color: #000;
+#chat-footer {
+  border-top: 1px solid #9c8a68;
+  padding-top: 4px;
+  font-weight: bold;
+  display: flex;
+  justify-content: space-between;
+}
+
+.controls-hint {
+  font-size: 11px;
+  color: #4a4031;
 }
 
 .blink {
@@ -107,10 +166,10 @@ canvas {
 
 /* Right Panel */
 #right-panel {
-  width: 240px;
-  height: 584px;
+  width: 260px;
+  height: 674px;
   background-color: #3e3529;
-  border-left: 4px solid #262018;
+  border-left: 4px solid #221c15;
   display: flex;
   flex-direction: column;
   padding: 8px;
@@ -120,20 +179,21 @@ canvas {
   display: flex;
   justify-content: space-between;
   background: #2b241b;
-  padding: 6px;
+  padding: 7px 6px;
   border: 2px solid #1c1711;
   margin-bottom: 8px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
 }
 
-.hp-orb { color: #ff4444; }
+.hp-orb { color: #ff4d4d; }
 .combat-orb { color: #ffff00; }
+.gold-orb { color: #ffd700; }
 
 #tab-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2px;
+  gap: 3px;
   margin-bottom: 8px;
 }
 
@@ -141,7 +201,7 @@ canvas {
   background: #524637;
   color: #ff981f;
   border: 2px solid #262018;
-  padding: 6px 2px;
+  padding: 7px 2px;
   font-size: 12px;
   font-weight: bold;
   cursor: pointer;
@@ -175,7 +235,7 @@ canvas {
 .skill-box {
   background: #473c2e;
   border: 1px solid #1c1711;
-  padding: 6px;
+  padding: 7px;
   display: flex;
   justify-content: space-between;
   font-size: 12px;
@@ -193,7 +253,7 @@ canvas {
 
 #skill-detail {
   margin-top: 12px;
-  padding: 6px;
+  padding: 8px;
   background: #262018;
   font-size: 12px;
   text-align: center;
@@ -208,7 +268,7 @@ canvas {
 }
 
 .inv-slot {
-  height: 44px;
+  height: 48px;
   background: #473c2e;
   border: 1px solid #262018;
   display: flex;
@@ -220,10 +280,12 @@ canvas {
   cursor: pointer;
   padding: 2px;
   color: #fff;
+  line-height: 1.15;
 }
 
 .inv-slot:hover {
   border-color: #ff981f;
+  background: #574a39;
 }
 
 .panel-hint {
@@ -237,7 +299,7 @@ canvas {
 .equip-box {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   font-size: 13px;
 }
 
@@ -250,23 +312,23 @@ canvas {
 }
 
 .equip-stats {
-  margin-top: 10px;
+  margin-top: 8px;
   padding: 8px;
   background: #262018;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 
 .craft-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .craft-btn {
   background: #524637;
   color: #ffff00;
   border: 2px solid #1c1711;
-  padding: 8px;
+  padding: 7px;
   text-align: left;
   cursor: pointer;
   font-size: 12px;
@@ -291,7 +353,7 @@ canvas {
   background: #2b241b;
   color: #ff981f;
   border: 1px solid #1c1711;
-  padding: 6px;
+  padding: 7px;
   cursor: pointer;
   font-weight: bold;
 }
